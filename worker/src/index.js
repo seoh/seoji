@@ -5,9 +5,10 @@ import { notifyFailure, notifyPublishers } from "./notify.js";
 // 금·토 입력분은 다음 주 월요일에 일괄 등록되는 듯하다. 이틀 뒤(일·월 09:15)에는 거의 없다
 // (11-20 금: 11건 → 11-25 조회 1,673건 / 11-21 토: 0건 → 316건).
 // 수요일에 다시 받는다: 09:45 KST 토요일분(나흘 전), 09:50 KST 금요일분(닷새 전).
+// 일요일분도 늦게 늘 때가 있어(11-29: 549건 → 792건) 09:40 KST 에 사흘 전 일요일분도 받는다.
 // 실행당 요청 50회 제한이 있어 cron 을 나눈다. wrangler.toml 의 crons 와 같아야 한다
 // 요일은 이름으로 쓴다. Cloudflare cron 은 1 = 일요일이라 "3" 이 화요일로 돌았다 (12-01, 12-08)
-const RECHECK_DAYS_AGO = { "45 0 * * WED": 4, "50 0 * * WED": 5 };
+const RECHECK_DAYS_AGO = { "40 0 * * WED": 3, "45 0 * * WED": 4, "50 0 * * WED": 5 };
 
 // recheck: 이미 받은 날짜를 다시 받는 실행. 알림은 기존 파일에 없던 책만 보낸다
 async function run(env, target, { notify = false, ebook, recheck = false } = {}) {
